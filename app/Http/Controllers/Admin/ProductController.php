@@ -19,7 +19,7 @@ class ProductController extends Controller {
      * Show the form for creating a new resource.
      */
     public function create() {
-
+        return view('adminPages.addProducts');
     }
 
     /**
@@ -33,7 +33,7 @@ class ProductController extends Controller {
      * Display the specified resource.
      */
     public function show(string $id) {
-        
+
     }
 
     /**
