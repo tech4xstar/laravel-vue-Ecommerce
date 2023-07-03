@@ -11,15 +11,15 @@ class ProductController extends Controller {
      * Display a listing of the resource.
      */
     public function index() {
-        $products = Product::all();
-        return view('adminPages.productsTable',['products'  => $products]);
+        return view('adminPages.productsTable');
     }
+
 
     /**
      * Show the form for creating a new resource.
      */
     public function create() {
-        //
+
     }
 
     /**
@@ -33,7 +33,7 @@ class ProductController extends Controller {
      * Display the specified resource.
      */
     public function show(string $id) {
-        //
+        
     }
 
     /**
