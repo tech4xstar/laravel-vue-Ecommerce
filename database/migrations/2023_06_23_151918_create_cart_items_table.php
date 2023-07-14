@@ -11,11 +11,9 @@ return new class extends Migration {
     public function up(): void{
         Schema::create('cart_items', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('cart_id')->unsigned();
-            $table->bigInteger('product_id')->unsigned();
-            $table->foreign('cart_id')->references('id')->on('carts')->onDelete('cascade');
-            $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
-            $table->integer('product_qty');
+            $table->foreignId('cart_id')->constrained()->onDelete('cascade');
+            $table->foreignId('product_id')->constrained()->onDelete('cascade');
+            $table->integer('qty');
             $table->timestamps();
         });
     }
