@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Models\Editor;
 use App\Models\Section;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -22,14 +21,9 @@ class CategoryFactory extends Factory {
         $slug = Str::slug($name);
         return [
             'name'       => $name,
+            'image'      => 'kkkkkk',
             'slug'       => $slug,
-            'section_id' => fake()->numberBetween(1,4),
-            'created_by' => fake()->numberBetween(1,4),
-            // 'section_id' =>
-            // 'created_by' => Editor::factory()
-
-            // 'updated_by' => 1,
-
+            'section_id' => Section::class,
         ];
     }
 }
