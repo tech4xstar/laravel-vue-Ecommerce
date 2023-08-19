@@ -15,77 +15,68 @@ export function useSearch() {
         color: '',
         size: ''
     })
-    const priceFilter = reactive({
-        minPrice: '',
-        maxPrice: ''
-    })
+    const maxPrice = ref(0)
+    const minPrice = ref(0)
 
+    // const priceFilter = reactive({
+    //     minPrice: '',
+    //     maxPrice: ''
+    // })
+    const side= ref(false);
     const responseData = ref();
     const queryFromLink = new URLSearchParams(route.query).toString();
     const query = ref({});
 
-    watch([search, sort, limit], () => {
+    watch([search, sort, limit, minPrice, maxPrice], () => {
         if (search.value) query.value['search'] = search.value
+        // else{
+        //     delete query.value.search
+        // }
+        if (minPrice.value) query.value['minPrice'] = minPrice.value
+        if (maxPrice.value) query.value['maxPrice'] = maxPrice.value
         if (limit.value !== '20') query.value['limit'] = limit.value
         if (sort.value !== 'latest') query.value['sort'] = sort.value
-        push()
-
-        // router.push({
-        //     query: query.value
-        // })
-
-        // axios_C.get('/shop')
-        //     .then(response => {
-        //         responseData.value = response.data
-        //         console.log(responseData.value);
-        //     })
-        //     .catch(error => {
-        //         console.log(error);
-        //     });
+        // push()
+        console.log(query.value);
+        console.log(side.value);
     })
 
-    watch(
-        () => [attributeFilter.color, attributeFilter.size, priceFilter.minPrice, priceFilter.maxPrice],
-        ([color, size, minPrice, maxPrice]) => {
-            if (minPrice) query.value['minPrice'] = priceFilter.minPrice
-            if (maxPrice) query.value['maxPrice'] = priceFilter.maxPrice
-            if (color) query.value['color'] = attributeFilter.color
-            if (size) {
-                query.value['size'] = attributeFilter.size
-            } else if (size == ''){
-                delete query.value['size']
-            }
-            push()
-            // router.push({
-            //     query: query.value
-            // })
-        }
-    )
+    // watch(
+    //     () => [priceFilter.minPrice, priceFilter.maxPrice],
+    //     ([ minPrice, maxPrice]) => {
+    //         if (minPrice) query.value['minPrice'] = priceFilter.minPrice
+    //         if (maxPrice) query.value['maxPrice'] = priceFilter.maxPrice
+    //         // color ? query.value['color'] = attributeFilter.color : query.value['color'] = null;
+    //         // size ? query.value['size'] = attributeFilter.size : query.value['size'] = null;
+    //         push()
+    //     }
+    // )
+
+    // watch(
+    //     () => [attributeFilter.color, attributeFilter.size],
+    //     ([color, size]) => {
+    //         color ? query.value['color'] = attributeFilter.color : query.value['color'] = null;
+    //         size ? query.value['size'] = attributeFilter.size : query.value['size'] = null;
+    //         push()
+    //     }
+    // )
 
     function push(){
-        if (Object.keys(route.query).length > 0) {
-            let arrKey = Object.keys(query.value);
-            // console.log(arrKey);
-            for (const key in route.query){
-                // if (query.value[key] !== route.query[key]) {
-                //     query.value[key] = route.query[key];
-                // }
-                if (arrKey.indexOf(key) == -1) {
-                    // console.log(arrKey.indexOf(key));
-                    query.value[key] = route.query[key];
-                }
-            }
-        }
-        console.log(query.value);
+        // if (Object.keys(route.query).length > 0) {
+        //     let arrKey = Object.keys(query.value);
+        //     for (const key in route.query){
+        //         if (arrKey.indexOf(key) == -1) {
+        //             query.value[key] = route.query[key];
+        //         }
+        //     }
+        // }
         router.push({
             query: query.value
         })
-
-
     }
 
 
-    return { sort, limit, search, attributeFilter,  priceFilter, responseData }
+    return { sort, limit, search, attributeFilter,  maxPrice, minPrice ,responseData }
 }
 
 
