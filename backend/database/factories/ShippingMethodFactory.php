@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use Arr;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,7 @@ class ShippingMethodFactory extends Factory {
     {
         return [
             'name' => fake()->name(),
-            'cost' => fake()->numberBetween(20,50),
+            'cost' => Arr::random([0, 50, 100]),
         ];
     }
 }
